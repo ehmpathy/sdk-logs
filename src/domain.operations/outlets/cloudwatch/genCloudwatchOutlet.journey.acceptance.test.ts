@@ -5,10 +5,10 @@ import { given, then, when } from 'test-fns';
 import { LogLevel } from '@/src/domain.objects/constants';
 import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
+import { getAllLogEventsIndexed } from './.test/getAllLogEventsIndexed';
 import { genCloudwatchOutlet } from './genCloudwatchOutlet';
 
-const { CloudWatchLogsClient, DeleteLogGroupCommand, GetLogEventsCommand } =
-  sdkAwsCloudwatch;
+const { CloudWatchLogsClient, DeleteLogGroupCommand } = sdkAwsCloudwatch;
 
 /**
  * .what = check if AWS credentials are available
@@ -145,17 +145,13 @@ describe('genCloudwatchOutlet.journey', () => {
           await outlet.flush();
           outlet.close?.();
 
-          // wait for cloudwatch to index
-          await new Promise((r) => setTimeout(r, 3000));
-
-          // [t5] verify → all logs present in order
-          const client = new CloudWatchLogsClient({ region });
-          const response = await client.send(
-            new GetLogEventsCommand({
-              logGroupName,
-              logStreamName,
-            }),
-          );
+          // [t5] verify → all logs present in order, once cloudwatch has indexed all seven
+          const response = await getAllLogEventsIndexed({
+            region,
+            logGroupName,
+            logStreamName,
+            countExpected: 7,
+          });
 
           expect(response.events).toBeDefined();
           expect(response.events!.length).toBe(7);
