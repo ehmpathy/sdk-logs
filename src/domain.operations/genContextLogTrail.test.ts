@@ -1,6 +1,6 @@
 import { given, then, when } from 'test-fns';
 
-import { LogLevel, SupportedEnvironment } from '@src/domain.objects/constants';
+import { LogLevel, SupportedEnvironment } from '@/src/domain.objects/constants';
 
 import { genContextLogTrail } from './genContextLogTrail';
 import { identifyEnvironment } from './identifyEnvironment';

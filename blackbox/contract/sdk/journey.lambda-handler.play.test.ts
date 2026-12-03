@@ -1,6 +1,6 @@
 import { given, then, when } from 'test-fns';
 
-import { genContextLogTrail, withLogTrail, LogLevel } from '../../../src/index';
+import { genContextLogTrail, withLogTrail } from '../../../src/index';
 
 const maskTimestamp = (log: Record<string, unknown>) => ({
   ...log,

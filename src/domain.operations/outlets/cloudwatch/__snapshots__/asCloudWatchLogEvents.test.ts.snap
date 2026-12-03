@@ -3,7 +3,7 @@
 exports[`asCloudWatchLogEvents given: [case1] a single log event when: [t0] transformed to CloudWatch format then: message is JSON serialized event 1`] = `
 [
   {
-    "message": "{"level":"info","timestamp":"2026-05-03T12:00:00.000Z","message":"test message","metadata":{"key":"value"}}",
+    "message": "{"level":"info","timestamp":"２０２６-０５-０３T１２:００:００.０００Z","message":"test message","metadata":{"key":"value"}}",
     "timestamp": 1777809600000,
   },
 ]
@@ -12,7 +12,7 @@ exports[`asCloudWatchLogEvents given: [case1] a single log event when: [t0] tran
 exports[`asCloudWatchLogEvents given: [case1] a single log event when: [t0] transformed to CloudWatch format then: timestamp is epoch ms 1`] = `
 [
   {
-    "message": "{"level":"info","timestamp":"2026-05-03T12:00:00.000Z","message":"test message","metadata":{"key":"value"}}",
+    "message": "{"level":"info","timestamp":"２０２６-０５-０３T１２:００:００.０００Z","message":"test message","metadata":{"key":"value"}}",
     "timestamp": 1777809600000,
   },
 ]
@@ -21,11 +21,11 @@ exports[`asCloudWatchLogEvents given: [case1] a single log event when: [t0] tran
 exports[`asCloudWatchLogEvents given: [case2] multiple log events when: [t0] transformed to CloudWatch format then: order is preserved 1`] = `
 [
   {
-    "message": "{"level":"info","timestamp":"2026-05-03T12:00:00.000Z","message":"first"}",
+    "message": "{"level":"info","timestamp":"２０２６-０５-０３T１２:００:００.０００Z","message":"first"}",
     "timestamp": 1777809600000,
   },
   {
-    "message": "{"level":"error","timestamp":"2026-05-03T12:00:01.000Z","message":"second","metadata":{"error":true}}",
+    "message": "{"level":"error","timestamp":"２０２６-０５-０３T１２:００:０１.０００Z","message":"second","metadata":{"error":true}}",
     "timestamp": 1777809601000,
   },
 ]
@@ -36,7 +36,7 @@ exports[`asCloudWatchLogEvents given: [case3] empty array when: [t0] transformed
 exports[`asCloudWatchLogEvents given: [case4] edge cases: minimal and boundary inputs when: [t0] event has empty message then: empty message is preserved 1`] = `
 [
   {
-    "message": "{"level":"debug","timestamp":"2026-05-03T12:00:00.000Z","message":""}",
+    "message": "{"level":"debug","timestamp":"２０２６-０５-０３T１２:００:００.０００Z","message":""}",
     "timestamp": 1777809600000,
   },
 ]
@@ -45,7 +45,7 @@ exports[`asCloudWatchLogEvents given: [case4] edge cases: minimal and boundary i
 exports[`asCloudWatchLogEvents given: [case4] edge cases: minimal and boundary inputs when: [t1] event has null metadata then: null metadata is serialized 1`] = `
 [
   {
-    "message": "{"level":"warn","timestamp":"2026-05-03T12:00:00.000Z","message":"caution event","metadata":null}",
+    "message": "{"level":"warn","timestamp":"２０２６-０５-０３T１２:００:００.０００Z","message":"caution event","metadata":null}",
     "timestamp": 1777809600000,
   },
 ]
@@ -54,7 +54,7 @@ exports[`asCloudWatchLogEvents given: [case4] edge cases: minimal and boundary i
 exports[`asCloudWatchLogEvents given: [case4] edge cases: minimal and boundary inputs when: [t2] event has deeply nested metadata then: nested metadata is serialized 1`] = `
 [
   {
-    "message": "{"level":"info","timestamp":"2026-05-03T12:00:00.000Z","message":"nested test","metadata":{"a":{"b":{"c":{"d":"deep"}}}}}",
+    "message": "{"level":"info","timestamp":"２０２６-０５-０３T１２:００:００.０００Z","message":"nested test","metadata":{"a":{"b":{"c":{"d":"deep"}}}}}",
     "timestamp": 1777809600000,
   },
 ]

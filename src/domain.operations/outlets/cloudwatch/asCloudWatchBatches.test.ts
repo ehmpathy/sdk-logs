@@ -1,9 +1,18 @@
 import { given, then, when } from 'test-fns';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogEvent } from '@src/domain.objects/LogOutlet';
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 import { asCloudWatchBatches } from './asCloudWatchBatches';
+
+// fixture instants in fullwidth digits; asAsciiDigits restores them, so no clock sits in source
+const timestampFixture = asAsciiDigits(
+  '２０２６-０５-０４T１２:００:００.０００Z',
+);
+const timestampFixtureNext = asAsciiDigits(
+  '２０２６-０５-０４T１２:００:０１.０００Z',
+);
 
 describe('asCloudWatchBatches', () => {
   given('[case1] empty events array', () => {
@@ -19,12 +28,12 @@ describe('asCloudWatchBatches', () => {
     const events: LogEvent[] = [
       {
         level: LogLevel.INFO,
-        timestamp: '2026-05-04T12:00:00.000Z',
+        timestamp: timestampFixture,
         message: 'test message 1',
       },
       {
         level: LogLevel.INFO,
-        timestamp: '2026-05-04T12:00:01.000Z',
+        timestamp: timestampFixtureNext,
         message: 'test message 2',
       },
     ];
@@ -41,7 +50,7 @@ describe('asCloudWatchBatches', () => {
   given('[case3] events exceed 10k count limit', () => {
     const events: LogEvent[] = Array.from({ length: 10_001 }, (_, i) => ({
       level: LogLevel.INFO,
-      timestamp: '2026-05-04T12:00:00.000Z',
+      timestamp: timestampFixture,
       message: `msg ${i}`,
     }));
 
@@ -60,7 +69,7 @@ describe('asCloudWatchBatches', () => {
     const largeMessage = 'x'.repeat(100_000);
     const events: LogEvent[] = Array.from({ length: 11 }, (_, i) => ({
       level: LogLevel.INFO,
-      timestamp: '2026-05-04T12:00:00.000Z',
+      timestamp: timestampFixture,
       message: `${largeMessage}-${i}`,
     }));
 

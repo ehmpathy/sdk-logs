@@ -6,7 +6,7 @@ import type {
   ResourceAlreadyExistsException,
 } from '@aws-sdk/client-cloudwatch-logs';
 
-import type { LogEvent, LogOutlet } from '@src/domain.objects/LogOutlet';
+import type { LogEvent, LogOutlet } from '@/src/domain.objects/LogOutlet';
 
 /**
  * .what = the AWS CloudWatch Logs SDK module

@@ -1,4 +1,4 @@
-import { SupportedEnvironment } from '@src/domain.objects/constants';
+import { SupportedEnvironment } from '@/src/domain.objects/constants';
 
 import { LogLevel } from '..';
 import { formatLogContentsForEnvironment } from './formatLogContentsForEnvironment';

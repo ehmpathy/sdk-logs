@@ -1,7 +1,7 @@
 import type { Environment } from 'sdk-environment';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { ContextLogTrail, LogTrail } from '@src/domain.objects/LogTrail';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { ContextLogTrail, LogTrail } from '@/src/domain.objects/LogTrail';
 
 import { generateLogMethod } from './generateLogMethod';
 import { getRecommendedMinimalLogLevelForEnvironment } from './getRecommendedMinimalLogLevelForEnvironment';

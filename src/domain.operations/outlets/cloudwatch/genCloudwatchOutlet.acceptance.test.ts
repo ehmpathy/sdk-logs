@@ -2,13 +2,13 @@ import * as sdkAwsCloudwatch from '@aws-sdk/client-cloudwatch-logs';
 import { randomUUID } from 'crypto';
 import { given, then, when } from 'test-fns';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogEvent } from '@src/domain.objects/LogOutlet';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
+import { getAllLogEventsIndexed } from './.test/getAllLogEventsIndexed';
 import { genCloudwatchOutlet } from './genCloudwatchOutlet';
 
-const { CloudWatchLogsClient, DeleteLogGroupCommand, GetLogEventsCommand } =
-  sdkAwsCloudwatch;
+const { CloudWatchLogsClient, DeleteLogGroupCommand } = sdkAwsCloudwatch;
 
 /**
  * .what = check if AWS credentials are available
@@ -111,17 +111,13 @@ describe('genCloudwatchOutlet', () => {
           await outlet.flush();
           outlet.close?.();
 
-          // wait for cloudwatch to index
-          await new Promise((r) => setTimeout(r, 2000));
-
-          // verify event in cloudwatch
-          const client = new CloudWatchLogsClient({ region });
-          const response = await client.send(
-            new GetLogEventsCommand({
-              logGroupName,
-              logStreamName,
-            }),
-          );
+          // verify event in cloudwatch, once indexed
+          const response = await getAllLogEventsIndexed({
+            region,
+            logGroupName,
+            logStreamName,
+            countExpected: 1,
+          });
 
           expect(response.events).toBeDefined();
           expect(response.events!.length).toBeGreaterThan(0);
@@ -264,16 +260,13 @@ describe('genCloudwatchOutlet', () => {
           await outlet.flush();
           outlet.close?.();
 
-          // wait for cloudwatch to index
-          await new Promise((r) => setTimeout(r, 2000));
-
-          const client = new CloudWatchLogsClient({ region });
-          const response = await client.send(
-            new GetLogEventsCommand({
-              logGroupName,
-              logStreamName,
-            }),
-          );
+          // read the stream once cloudwatch has indexed all five
+          const response = await getAllLogEventsIndexed({
+            region,
+            logGroupName,
+            logStreamName,
+            countExpected: 5,
+          });
 
           expect(response.events!.length).toBe(5);
           // snapshot event structure (messages vary, but structure is deterministic)

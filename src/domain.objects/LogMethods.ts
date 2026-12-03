@@ -1,6 +1,6 @@
 import type { Environment } from 'sdk-environment';
 
-import type { LogLevel } from '@src/domain.objects/constants';
+import type { LogLevel } from '@/src/domain.objects/constants';
 
 /**
  * .what = a log method that outputs a message with optional metadata

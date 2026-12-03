@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "declaration": true,
-    "importsNotUsedAsValues": "remove",
     "noPropertyAccessFromIndexSignature": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
@@ -18,15 +17,15 @@
     "incremental": true,
     "module": "node16",
     "moduleResolution": "node16",
-    "baseUrl": ".",
     "paths": {
       "@/*": [
-        "*"
-      ],
-      "@src/*": [
-        "src/*"
+        "./*"
       ]
-    }
+    },
+    "types": [
+      "node",
+      "jest"
+    ]
   },
   "extends": [
     "@tsconfig/strictest/tsconfig.json",

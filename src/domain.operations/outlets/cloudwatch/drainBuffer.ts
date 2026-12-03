@@ -1,4 +1,4 @@
-import type { LogEvent } from '@src/domain.objects/LogOutlet';
+import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 /**
  * .what = extracts all events from buffer and clears it

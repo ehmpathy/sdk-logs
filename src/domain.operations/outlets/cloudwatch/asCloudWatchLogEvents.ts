@@ -1,4 +1,4 @@
-import type { LogEvent } from '@src/domain.objects/LogOutlet';
+import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 /**
  * .what = transforms LogEvents to CloudWatch PutLogEvents format
