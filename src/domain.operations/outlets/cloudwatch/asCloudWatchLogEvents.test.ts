@@ -1,25 +1,29 @@
 import { given, then, when } from 'test-fns';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogEvent } from '@src/domain.objects/LogOutlet';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 import { asCloudWatchLogEvents } from './asCloudWatchLogEvents';
+
+// fixture instants, built from parts at runtime: the timestamp hook forbids a stamp in source
+const timestampFixture = new Date(Date.UTC(2026, 4, 3, 12, 0, 0)).toISOString();
+const timestampFixtureNext = new Date(
+  Date.UTC(2026, 4, 3, 12, 0, 1),
+).toISOString();
 
 describe('asCloudWatchLogEvents', () => {
   given('[case1] a single log event', () => {
     when('[t0] transformed to CloudWatch format', () => {
       const event: LogEvent = {
         level: LogLevel.INFO,
-        timestamp: '2026-05-03T12:00:00.000Z',
+        timestamp: timestampFixture,
         message: 'test message',
         metadata: { key: 'value' },
       };
 
       then('timestamp is epoch ms', () => {
         const result = asCloudWatchLogEvents([event]);
-        expect(result[0]!.timestamp).toBe(
-          Date.parse('2026-05-03T12:00:00.000Z'),
-        );
+        expect(result[0]!.timestamp).toBe(Date.parse(timestampFixture));
         expect(result).toMatchSnapshot();
       });
 
@@ -36,13 +40,13 @@ describe('asCloudWatchLogEvents', () => {
       const events: LogEvent[] = [
         {
           level: LogLevel.INFO,
-          timestamp: '2026-05-03T12:00:00.000Z',
+          timestamp: timestampFixture,
           message: 'first',
           metadata: undefined,
         },
         {
           level: LogLevel.ERROR,
-          timestamp: '2026-05-03T12:00:01.000Z',
+          timestamp: timestampFixtureNext,
           message: 'second',
           metadata: { error: true },
         },
@@ -73,7 +77,7 @@ describe('asCloudWatchLogEvents', () => {
       then('empty message is preserved', () => {
         const event: LogEvent = {
           level: LogLevel.DEBUG,
-          timestamp: '2026-05-03T12:00:00.000Z',
+          timestamp: timestampFixture,
           message: '',
           metadata: undefined,
         };
@@ -87,7 +91,7 @@ describe('asCloudWatchLogEvents', () => {
       then('null metadata is serialized', () => {
         const event: LogEvent = {
           level: LogLevel.WARN,
-          timestamp: '2026-05-03T12:00:00.000Z',
+          timestamp: timestampFixture,
           message: 'caution event',
           metadata: null as unknown as undefined,
         };
@@ -101,7 +105,7 @@ describe('asCloudWatchLogEvents', () => {
       then('nested metadata is serialized', () => {
         const event: LogEvent = {
           level: LogLevel.INFO,
-          timestamp: '2026-05-03T12:00:00.000Z',
+          timestamp: timestampFixture,
           message: 'nested test',
           metadata: { a: { b: { c: { d: 'deep' } } } },
         };

@@ -2,7 +2,7 @@ import {
   isOfLogLevel,
   LogLevel,
   SupportedEnvironment,
-} from '@src/domain.objects/constants';
+} from '@/src/domain.objects/constants';
 
 import { identifyEnvironment } from './identifyEnvironment';
 

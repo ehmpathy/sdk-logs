@@ -4,8 +4,8 @@ import type { Environment } from 'sdk-environment';
 import {
   type LogLevel,
   SupportedEnvironment,
-} from '@src/domain.objects/constants';
-import type { LogTrail } from '@src/domain.objects/LogTrail';
+} from '@/src/domain.objects/constants';
+import type { LogTrail } from '@/src/domain.objects/LogTrail';
 
 import { identifyEnvironment } from './identifyEnvironment';
 

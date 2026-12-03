@@ -8,8 +8,8 @@ import { type IsoDuration, toMilliseconds } from 'iso-time';
 import type { Environment } from 'sdk-environment';
 import { isAPromise, type Literalize } from 'type-fns';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { ContextLogTrail, LogTrail } from '@src/domain.objects/LogTrail';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { ContextLogTrail, LogTrail } from '@/src/domain.objects/LogTrail';
 
 import { generateLogMethod, type LogMethod } from './generateLogMethod';
 import type { LogMethods } from './genLogMethods';

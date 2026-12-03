@@ -1,14 +1,14 @@
 import type { Environment } from 'sdk-environment';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogEvent, LogOutlet } from '@src/domain.objects/LogOutlet';
-import type { LogTrail } from '@src/domain.objects/LogTrail';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogEvent, LogOutlet } from '@/src/domain.objects/LogOutlet';
+import type { LogTrail } from '@/src/domain.objects/LogTrail';
 
 import { asCurrentIsoTimestamp } from './asCurrentIsoTimestamp';
 import { formatLogContentsForEnvironment } from './formatLogContentsForEnvironment';
 
 // re-export for backwards compatibility
-export type { LogMethod } from '@src/domain.objects/LogMethods';
+export type { LogMethod } from '@/src/domain.objects/LogMethods';
 
 /*
   define priority order of log levels and make it easy to ask questions about

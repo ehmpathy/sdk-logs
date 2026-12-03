@@ -2,8 +2,8 @@ import * as sdkAwsCloudwatch from '@aws-sdk/client-cloudwatch-logs';
 import { randomUUID } from 'crypto';
 import { given, then, when } from 'test-fns';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogEvent } from '@src/domain.objects/LogOutlet';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 import { genCloudwatchOutlet } from './genCloudwatchOutlet';
 

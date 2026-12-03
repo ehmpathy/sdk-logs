@@ -1,14 +1,14 @@
 import type { Environment } from 'sdk-environment';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogMethods } from '@src/domain.objects/LogMethods';
-import type { LogOutlet } from '@src/domain.objects/LogOutlet';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogMethods } from '@/src/domain.objects/LogMethods';
+import type { LogOutlet } from '@/src/domain.objects/LogOutlet';
 
 import { generateLogMethod } from './generateLogMethod';
 import { getRecommendedMinimalLogLevelForEnvironment } from './getRecommendedMinimalLogLevelForEnvironment';
 
 // re-export for backwards compatibility
-export type { LogMethod, LogMethods } from '@src/domain.objects/LogMethods';
+export type { LogMethod, LogMethods } from '@/src/domain.objects/LogMethods';
 
 /**
  * define how to generate the log methods

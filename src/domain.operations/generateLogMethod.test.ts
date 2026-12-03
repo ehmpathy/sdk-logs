@@ -1,7 +1,7 @@
 import { given, then, when } from 'test-fns';
 
-import { LogLevel } from '@src/domain.objects/constants';
-import type { LogEvent, LogOutlet } from '@src/domain.objects/LogOutlet';
+import { LogLevel } from '@/src/domain.objects/constants';
+import type { LogEvent, LogOutlet } from '@/src/domain.objects/LogOutlet';
 
 import { generateLogMethod } from './generateLogMethod';
 
