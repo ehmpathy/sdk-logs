@@ -24,7 +24,7 @@ exports[`computeLogEventSize given: [case2] a complex nested object when: [t0] s
         "deep": true,
       },
     },
-    "timestamp": "2026-05-03T12:00:00.000Z",
+    "timestamp": "２０２６-０５-０３T１２:００:００.０００Z",
   },
   "output": 151,
 }

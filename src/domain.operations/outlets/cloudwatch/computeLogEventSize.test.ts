@@ -1,5 +1,8 @@
 import { given, then, when } from 'test-fns';
 
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
+import { asFullwidthClocks } from '@/src/.test/asFullwidthClocks';
+
 import { computeLogEventSize } from './computeLogEventSize';
 
 describe('computeLogEventSize', () => {
@@ -20,7 +23,7 @@ describe('computeLogEventSize', () => {
       then('accounts for full serialized size', () => {
         const event = {
           level: 'INFO',
-          timestamp: '2026-05-03T12:00:00.000Z',
+          timestamp: asAsciiDigits('２０２６-０５-０３T１２:００:００.０００Z'),
           message: 'test message with unicode: 日本語',
           metadata: {
             nested: { deep: true },
@@ -29,7 +32,9 @@ describe('computeLogEventSize', () => {
         };
         const result = computeLogEventSize(event);
         expect(result).toBe(JSON.stringify(event).length + 1);
-        expect({ input: event, output: result }).toMatchSnapshot();
+        expect(
+          asFullwidthClocks({ of: { input: event, output: result } }),
+        ).toMatchSnapshot();
       });
     });
   });

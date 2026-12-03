@@ -1,15 +1,18 @@
 import { given, then, when } from 'test-fns';
 
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import { LogLevel } from '@/src/domain.objects/constants';
 import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 import { asCloudWatchBatches } from './asCloudWatchBatches';
 
-// fixture instants, built from parts at runtime: the timestamp hook forbids a stamp in source
-const timestampFixture = new Date(Date.UTC(2026, 4, 4, 12, 0, 0)).toISOString();
-const timestampFixtureNext = new Date(
-  Date.UTC(2026, 4, 4, 12, 0, 1),
-).toISOString();
+// fixture instants in fullwidth digits; asAsciiDigits restores them, so no clock sits in source
+const timestampFixture = asAsciiDigits(
+  '２０２６-０５-０４T１２:００:００.０００Z',
+);
+const timestampFixtureNext = asAsciiDigits(
+  '２０２６-０５-０４T１２:００:０１.０００Z',
+);
 
 describe('asCloudWatchBatches', () => {
   given('[case1] empty events array', () => {

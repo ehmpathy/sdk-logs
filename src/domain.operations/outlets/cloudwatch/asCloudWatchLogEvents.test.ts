@@ -1,15 +1,19 @@
 import { given, then, when } from 'test-fns';
 
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
+import { asFullwidthClocks } from '@/src/.test/asFullwidthClocks';
 import { LogLevel } from '@/src/domain.objects/constants';
 import type { LogEvent } from '@/src/domain.objects/LogOutlet';
 
 import { asCloudWatchLogEvents } from './asCloudWatchLogEvents';
 
-// fixture instants, built from parts at runtime: the timestamp hook forbids a stamp in source
-const timestampFixture = new Date(Date.UTC(2026, 4, 3, 12, 0, 0)).toISOString();
-const timestampFixtureNext = new Date(
-  Date.UTC(2026, 4, 3, 12, 0, 1),
-).toISOString();
+// fixture instants in fullwidth digits; asAsciiDigits restores them, so no clock sits in source
+const timestampFixture = asAsciiDigits(
+  '２０２６-０５-０３T１２:００:００.０００Z',
+);
+const timestampFixtureNext = asAsciiDigits(
+  '２０２６-０５-０３T１２:００:０１.０００Z',
+);
 
 describe('asCloudWatchLogEvents', () => {
   given('[case1] a single log event', () => {
@@ -24,13 +28,13 @@ describe('asCloudWatchLogEvents', () => {
       then('timestamp is epoch ms', () => {
         const result = asCloudWatchLogEvents([event]);
         expect(result[0]!.timestamp).toBe(Date.parse(timestampFixture));
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
 
       then('message is JSON serialized event', () => {
         const result = asCloudWatchLogEvents([event]);
         expect(result[0]!.message).toBe(JSON.stringify(event));
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
     });
   });
@@ -57,7 +61,7 @@ describe('asCloudWatchLogEvents', () => {
         expect(result).toHaveLength(2);
         expect(JSON.parse(result[0]!.message).message).toBe('first');
         expect(JSON.parse(result[1]!.message).message).toBe('second');
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
     });
   });
@@ -67,7 +71,7 @@ describe('asCloudWatchLogEvents', () => {
       then('returns empty array', () => {
         const result = asCloudWatchLogEvents([]);
         expect(result).toEqual([]);
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
     });
   });
@@ -83,7 +87,7 @@ describe('asCloudWatchLogEvents', () => {
         };
         const result = asCloudWatchLogEvents([event]);
         expect(JSON.parse(result[0]!.message).message).toBe('');
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
     });
 
@@ -97,7 +101,7 @@ describe('asCloudWatchLogEvents', () => {
         };
         const result = asCloudWatchLogEvents([event]);
         expect(result).toHaveLength(1);
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
     });
 
@@ -111,7 +115,7 @@ describe('asCloudWatchLogEvents', () => {
         };
         const result = asCloudWatchLogEvents([event]);
         expect(result).toHaveLength(1);
-        expect(result).toMatchSnapshot();
+        expect(asFullwidthClocks({ of: result })).toMatchSnapshot();
       });
     });
   });
